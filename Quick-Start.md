@@ -1,3 +1,5 @@
+In this guide, we will create context and draw the first triangle on screen
+
 #Graphic Context
 Context - is a super container for all graphic objects: buffers, images, shaders and so on. It owns all of it and manage them, but gives you some API to interact with them.
 Context connects to your GPU directly. If your PC has multiple GPU, then you should create one context for each GPU. And the context should select which GPU to draw into. It selects automaticly, but you can set some traits to guide the context to the right GPU.
@@ -17,7 +19,17 @@ If there is some mistake and context couldn'e be created, the result of `RHI::Cr
 
 Sometimes you have to know what is going on under the hood of RHI: what objects it creates and how use them. So you can pass LoggingFunction to context. In this function you can define how to process (print in console, in file or something) RHI messages. `RHI::LogMessageStatus` is a status of message which can be DEBUG, INFO, WARNING, ERROR. You can catch all of these message and decide what to do in every case.
 
-After you've created a context, there is three ways what to do next.
-* To draw something
-* To upload/download something to GPU (transfer something)
-* To compute something on GPU (not implemented yet)
+# Framebuffer
+Framebuffer is a set of attached images (buffers) you can draw into. Like OpenGL does.
+So, if you want to draw something, you should create framebuffer first.
+
+```
+// creates empty framebuffer, with no attachments
+RHI::IFramebuffer * framebuffer = ctx->CreateFramebuffer(); 
+// SurfaceConfig is a description of OS window (HWND for windows, X11window for Linux)
+RHI::SurfaceConfig surface{hwnd, GetModuleHandle(nullptr)}; // for windows
+// create surface attachment (screen rendering) for the framebuffer
+RHI::IAttachment * surfaceAttachment = ctx->CreateSurfacedAttachment(surface, RHI::RenderBuffering::Triple);
+// attach surfaceAttachment to create framebuffer
+framebuffer->AddAttachment(1, surfaceAttachment);
+```
