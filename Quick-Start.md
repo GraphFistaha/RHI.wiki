@@ -13,6 +13,8 @@ gpuTraits.require_presentation = true;
 std::unique_ptr<RHI::IContext> ctx = RHI::CreateContext(gpuTraits, nullptr); 
 ```
 
+If there is some mistake and context couldn'e be created, the result of `RHI::CreateContext` will be nullptr
+
 Sometimes you have to know what is going on under the hood of RHI: what objects it creates and how use them. So you can pass LoggingFunction to context. In this function you can define how to process (print in console, in file or something) RHI messages. `RHI::LogMessageStatus` is a status of message which can be DEBUG, INFO, WARNING, ERROR. You can catch all of these message and decide what to do in every case.
 
 After you've created a context, there is three ways what to do next.
