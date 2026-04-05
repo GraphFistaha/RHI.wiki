@@ -30,6 +30,6 @@ RHI::IFramebuffer * framebuffer = ctx->CreateFramebuffer();
 RHI::SurfaceConfig surface{hwnd, GetModuleHandle(nullptr)}; // for windows
 // create surface attachment (screen rendering) for the framebuffer
 RHI::IAttachment * surfaceAttachment = ctx->CreateSurfacedAttachment(surface, RHI::RenderBuffering::Triple);
-// attach surfaceAttachment to create framebuffer
-framebuffer->AddAttachment(1, surfaceAttachment);
+// attach surfaceAttachment to create framebuffer with index 0
+framebuffer->AddAttachment(0, surfaceAttachment);
 ```
