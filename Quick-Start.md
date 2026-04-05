@@ -33,3 +33,6 @@ RHI::IAttachment * surfaceAttachment = ctx->CreateSurfacedAttachment(surface, RH
 // attach surfaceAttachment to create framebuffer with index 0
 framebuffer->AddAttachment(0, surfaceAttachment);
 ```
+
+# Render Passes (Subpasses)
+In this RHI RenderPass is a bit different thing, not like in vulkan. RenderPass is a one launch of shader with data on GPU for the current framebuffer. So you should think about it like: I have a framebuffer and I want to draw something with shader. So I make a render pass, it's attached to framebuffer. After that I set it up: configure shader, vertex data, uniforms, samplers, etc - all data your shader is use.
