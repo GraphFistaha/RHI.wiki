@@ -1,7 +1,11 @@
-In this guide, we will create context and draw the first triangle on screen
+This guide will show you basic objects of RHI and how to use them to draw something on screen. We start from basic example in computer graphics - Hello Triangle.
 
 # Graphic Context
-Context - is a super container for all graphic objects: buffers, images, shaders and so on. It owns all of it and manage them, but gives you some API to interact with them.
+Context - is a super container for all internal objects: buffers, images, shaders and so on. It owns all of it and manage them, but gives you some API to interact with them. This entity is inspired by OpenGL context concept, but has some important features:
+* no dependency to have a screen or bound to screen
+* no default-framebuffer
+* can select GPU to work on
+
 Context connects to your GPU directly. If your PC has multiple GPU, then you should create one context for each GPU. And the context should select which GPU to draw into. It selects automaticly, but you can set some traits to guide the context to the right GPU.
 
 ```cpp
